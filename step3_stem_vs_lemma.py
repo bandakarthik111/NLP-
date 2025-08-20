@@ -1,4 +1,3 @@
-# step3_stem_vs_lemma.py
 import nltk
 from nltk.stem import PorterStemmer, WordNetLemmatizer
 from nltk import word_tokenize
@@ -21,13 +20,11 @@ def ensure_nltk_resources():
 def main():
     ensure_nltk_resources()
 
-    # Load text from your existing input.txt
     with open("data/input.txt", "r", encoding="utf-8") as f:
         text = f.read()
 
-    # Tokenize and pick unique words
     tokens = [t.lower() for t in word_tokenize(text) if t.isalpha()]
-    unique_words = list(set(tokens))[:15]  # Pick first 15 unique words
+    unique_words = list(set(tokens))[:15] 
 
     stemmer = PorterStemmer()
     lemmatizer = WordNetLemmatizer()

@@ -24,24 +24,19 @@ def preprocess_text(text):
 def main():
     ensure_nltk_resources()
 
-    # Load text from your input.txt
     text_path = Path("data/input.txt")
     if not text_path.exists():
         raise FileNotFoundError("input.txt not found in data/ folder.")
     text = text_path.read_text(encoding="utf-8", errors="ignore")
 
-    # Preprocess and prepare sentences for Word2Vec
     tokens = preprocess_text(text)
-    sentences = [tokens]  # Here we treat all tokens as one sentence for small example
+    sentences = [tokens]  
 
-    # Train Word2Vec model
     model = Word2Vec(sentences, vector_size=50, window=5, min_count=1, workers=4)
 
-    # Save model
     model.save("outputs/word2vec.model")
     print("Word2Vec model saved to outputs/word2vec.model")
 
-    # Check similar words
     word = "computer"
     if word in model.wv:
         print(f"Top 10 words similar to '{word}':")
